@@ -1,0 +1,78 @@
+# Profils de voix par projet de contenu.
+# Une voix par contenu, pas la même partout. Chaque profil fixe le moteur,
+# la voix, la langue, le rythme, les pauses, la licence/attribution à
+# reprendre dans les descriptions, et le seuil du vérificateur robot
+# (atelier robot-check --profil <nom>).
+#
+# Calibration du seuil : voir README, section Calibration (casting du
+# 2026-12-30, labels d'écoute de Jean-Guy).
+
+profils:
+  geoguessr:
+    projet: geoguessr_tips
+    langue: en
+    moteur: kokoro
+    voix: af_heart
+    # Verrouillée le 2026-12-30 : af_heart speed 0,90 (n°02 du casting
+    # tour 3, 98,5/100 au vérificateur recalibré sur statistiques de
+    # parole humaine ; blends kore/sky au-dessus de la variabilité F0
+    # humaine, deux voix très différentes essayées puis écartées).
+    speed: 0.90
+    # Pauses variées déterministes (graine = id du tip) dans les plages
+    # humaines : frontière de phrase médiane 350-800 ms, interne
+    # 150-450 ms, CV >= 0,30. Voir PausePolicy dans geoguessr_tips.
+    pauses: variees_plages_humaines
+    licence: Apache-2.0            # poids et voix Kokoro-82M
+    attribution: null              # aucune requise pour af_heart
+    # af_heart 0,90 score 98,5 au casting recalibré ; 88 laisse une marge de
+    # variation entre générations tout en écartant les voix écartées
+    # à l'écoute (ff_siwis lent 76,0 ; gilles 79,9). À réajuster après
+    # les premières productions réelles.
+    seuil_robot: 88
+    notes: >
+      Formats 1-3 en anglais. Synthétiser clause par clause avec pauses
+      explicites variées (pas de SSML chez Kokoro), normalisation crête -1 dB,
+      puis passer chaque génération au vérificateur robot avec ce profil.
+
+  geoguessr-fr:
+    projet: geoguessr_tips
+    langue: fr
+    # À RECASTER : ff_siwis lent et gilles, présentées au casting du
+    # 2026-12-30, n'ont pas été aimées du tout ; siwis (Piper) avait été
+    # rejetée avant. Aucune voix FR validée pour l'instant — refaire un
+    # casting FR (ex. Pocket TTS officiel, MeloTTS, autres voix Piper
+    # compatibles commercial) avant de figer ce profil.
+    statut: a_recaster
+    moteur: null
+    voix: null
+    speed: null
+    pauses_phrases_s: [0.4, 0.6]
+    licence: null
+    attribution: null
+    seuil_robot: 88
+    notes: >
+      Format 4 (régions) dans la langue du pays. Ne pas produire en FR
+      avec ff_siwis/gilles/siwis sans nouveau verdict d'écoute.
+
+  # Emplacements pour les autres projets de contenu : dupliquer le bloc
+  # geoguessr, choisir une voix propre au contenu (casting + écoute),
+  # vérifier la licence pour usage commercial/monétisé, puis fixer le
+  # seuil robot après calibration sur les échantillons du casting.
+  #
+  # neerlandais-mot-du-jour:
+  #   projet: null
+  #   langue: nl
+  #   statut: a_caster
+  #   moteur: null
+  #   voix: null
+  #   speed: null
+  #   pauses_phrases_s: [0.4, 0.6]
+  #   licence: null
+  #   attribution: null
+  #   seuil_robot: 88
+  #
+  # un-jour-une-commune:      # idem, langue fr
+  # echecs-coup-du-jour:      # idem
+  # histoire:                 # idem
+  # drapeau-pixelise:         # idem
+  # maison:                   # idem, langue fr, public ~50 ans

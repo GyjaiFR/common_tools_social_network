@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atelier-commun"
+version = "0.1.0"
+description = "Boîte à outils commune des projets de contenu : vérificateur robot TTS, prononciation des mots étrangers, profils de voix par projet"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "soundfile>=0.12", "PyYAML>=6"]
+
+[project.optional-dependencies]
+# ASR locale pour l'intelligibilité (WER). Sans cet extra, le vérificateur
+# fonctionne en dégradé documenté (score sans intelligibilité).
+asr = ["faster-whisper>=1.0"]
+# Prononciation des mots étrangers : piper-tts fournit le phonémiseur
+# espeak-ng (piper_phonemize, s'il est installé, est préféré).
+prononciation = ["piper-tts>=1.5,<2"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+atelier = "atelier_commun.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

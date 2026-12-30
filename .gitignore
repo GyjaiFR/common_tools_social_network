@@ -1,0 +1,13 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+# Jamais d'audio ni de modèle dans le repo
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.onnx
+*.bin
+cache/
+output/
